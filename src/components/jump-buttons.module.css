@@ -1,0 +1,38 @@
+.bar {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: flex;
+  gap: 8px;
+  animation: appear 0.2s ease-out;
+}
+
+.bar button {
+  padding-inline: 0.75rem;
+}
+
+.up {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  rotate: -90deg;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+/* На широком экране задача и так рядом с текстом, возвращаться к ней не нужно. */
+@media (min-width: 960px) {
+  .bar {
+    right: 24px;
+    bottom: 24px;
+  }
+
+  .toTask {
+    display: none;
+  }
+}

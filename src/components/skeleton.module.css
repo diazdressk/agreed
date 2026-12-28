@@ -1,0 +1,28 @@
+/* Обычно всё готово за мгновение. Полоски видны, только если пришлось подождать. */
+.skeleton {
+  display: grid;
+  gap: 1.125rem;
+  animation: appear 0.2s 0.1s both;
+}
+
+.title,
+.line {
+  border-radius: 0.3em;
+  background: var(--line);
+}
+
+.title {
+  height: 2rem;
+  margin-bottom: 0.25rem;
+}
+
+.line {
+  height: 0.75rem;
+  opacity: 0.6;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,99 @@
+/* Канцелярия: белый лист, синяя ручка и текстовыделители. */
+:root {
+  --desk: #e9edf6;
+  --paper: #ffffff;
+  --ink: #171c3a;
+  --ink-soft: #545b7c;
+  --line: #cdd4e6;
+  --pen: #2236c7;
+  --pen-dark: #18279b;
+  --on-pen: #dfe4ff;
+  --link: var(--pen);
+  --on-link: #fff;
+  --alarm: #b3213c;
+
+  /* Каждому ответственному достаётся свой маркер. */
+  --marker-1: #ffe04f;
+  --marker-2: #a5e4f5;
+  --marker-3: #ffbcd6;
+  --marker-4: #bdeb9c;
+  --marker-5: #ffcb94;
+  --marker-6: #d8c8ff;
+  --marker-none: #cbd2e6;
+
+  --font-text: "Golos Text Variable", system-ui, sans-serif;
+  --font-display: "Geologica Variable", system-ui, sans-serif;
+
+  --gutter: clamp(20px, 4vw, 56px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 400 1.0625rem / 1.55 var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font: inherit;
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+button,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+textarea {
+  caret-color: var(--pen);
+}
+
+::selection {
+  background: var(--marker-1);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: должно побеждать любые стили компонентов */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: должно побеждать любые стили компонентов */
+    transition: none !important;
+  }
+}

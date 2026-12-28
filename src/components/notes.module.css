@@ -1,0 +1,136 @@
+.heading {
+  composes: heading from "./heading.module.css";
+}
+
+.heading:focus {
+  outline: 0;
+}
+
+.summary {
+  max-width: 56ch;
+  margin-block: 1rem 1.5rem;
+  font-size: 1.1875rem;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.tasks {
+  margin-top: 2.5rem;
+}
+
+.count {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.empty {
+  max-width: 48ch;
+  margin-top: 1rem;
+}
+
+.group {
+  display: grid;
+  gap: 0.75rem 1.5rem;
+  border-top: 1px solid var(--line);
+  padding-block: 1.25rem;
+}
+
+.group:first-of-type {
+  margin-top: 1.25rem;
+}
+
+.owner {
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+.list {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.title {
+  font-size: 1.125rem;
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.deadline {
+  margin-top: 0.125rem;
+  color: var(--ink-soft);
+}
+
+.deadline b {
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.quote {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  border: 0;
+  padding: 0.25rem 0;
+  background: none;
+  color: var(--ink-soft);
+  font: 400 1rem / 1.5 var(--font-display);
+  font-variation-settings:
+    "CRSV" 1,
+    "slnt" -12;
+  text-align: left;
+  text-decoration: underline transparent;
+  text-underline-offset: 0.25em;
+  transition:
+    color 0.15s,
+    text-decoration-color 0.15s;
+}
+
+.quoteText {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Стрелка смотрит туда, где лежит текст: на телефоне он ниже, на широком экране справа. */
+.arrow {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  translate: 0 0.125rem;
+  rotate: 90deg;
+  color: var(--pen);
+}
+
+button.quote:hover,
+.quote:focus-visible {
+  color: var(--pen);
+  text-decoration-color: currentcolor;
+}
+
+.unverified {
+  color: var(--ink-soft);
+}
+
+@media (min-width: 560px) {
+  .group {
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .tasks {
+    margin-top: 3.5rem;
+  }
+
+  .arrow {
+    rotate: none;
+  }
+}

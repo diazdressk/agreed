@@ -1,0 +1,33 @@
+.switch {
+  display: flex;
+  border: 1.5px solid var(--link);
+  border-radius: 10px;
+}
+
+.language {
+  position: relative;
+  min-width: 2.75rem;
+  border: 0;
+  border-radius: 7px;
+  padding: 0.3125rem 0.625rem;
+  background: none;
+  color: var(--link);
+  font: 550 0.9375rem / 1.4 var(--font-display);
+  transition: background-color 0.15s;
+}
+
+/* Попасть пальцем легче: нажимается область выше и ниже самой кнопки. */
+.language::after {
+  position: absolute;
+  inset: -0.5rem 0;
+  content: "";
+}
+
+.language:hover {
+  background: color-mix(in srgb, var(--link) 12%, transparent);
+}
+
+.language[aria-pressed="true"] {
+  background: var(--link);
+  color: var(--on-link);
+}

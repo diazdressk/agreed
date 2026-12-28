@@ -1,0 +1,22 @@
+.title {
+  composes: heading from "./heading.module.css";
+  max-width: 18ch;
+  color: var(--alarm);
+}
+
+.hint {
+  max-width: 44ch;
+  margin-top: 0.75rem;
+}
+
+/* На телефоне кнопка формы и так всегда внизу экрана, вторая не нужна. */
+.retry {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .retry {
+    display: block;
+    margin-top: 1.75rem;
+  }
+}

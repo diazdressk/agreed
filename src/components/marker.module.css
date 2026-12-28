@@ -1,0 +1,16 @@
+/* Фон у строчного элемента тянется через все его строки, поэтому линия идёт по тексту, как настоящий маркер. */
+.marker {
+  padding: 0.1em 0.12em;
+  margin-inline: -0.12em;
+  border-radius: 0.2em 0.45em 0.25em 0.4em;
+  --fill: color-mix(in srgb, var(--color) var(--marker-strength, 100%), transparent);
+  background: linear-gradient(var(--fill), var(--fill)) no-repeat 0 0 / 100% 100%;
+  color: inherit;
+  animation: draw 0.7s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+
+@keyframes draw {
+  from {
+    background-size: 0% 100%;
+  }
+}

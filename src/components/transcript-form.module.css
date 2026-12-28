@@ -1,0 +1,142 @@
+.form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* На телефоне поле растёт вместе с текстом: пустое не занимает пол-экрана. */
+.field {
+  field-sizing: content;
+  width: 100%;
+  min-height: 7.5rem;
+  max-height: 60dvh;
+  border: 0;
+  padding: 16px var(--gutter);
+  background: transparent;
+  line-height: 1.7;
+  resize: none;
+}
+
+.field::placeholder {
+  color: var(--ink-soft);
+}
+
+.field:focus {
+  outline: 0;
+}
+
+/* Рамка вокруг всего листа выглядела бы грубо, поэтому фокус и ошибку показывает линия под шапкой. */
+.form:has(.field:focus-visible) > header {
+  border-color: var(--pen);
+  box-shadow: 0 1px 0 var(--pen);
+}
+
+.form:has(.field[aria-invalid="true"]) > header {
+  border-color: var(--alarm);
+  box-shadow: 0 1px 0 var(--alarm);
+}
+
+.examples {
+  padding: 0 var(--gutter) 12px;
+}
+
+.examplesTitle {
+  padding-bottom: 0.5rem;
+  color: var(--ink-soft);
+  font: 400 1rem / 1.5 var(--font-text);
+}
+
+.example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  width: 100%;
+  min-height: 2.75rem;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 0.5rem 0;
+  background: none;
+  text-align: left;
+}
+
+.exampleName {
+  color: var(--pen);
+  font: 550 1em / 1.6 var(--font-display);
+  text-decoration: underline transparent;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.15s;
+}
+
+.example:hover .exampleName {
+  text-decoration-color: currentcolor;
+}
+
+.exampleAbout {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+/* Главная кнопка на телефоне всегда под большим пальцем. */
+.footer {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: 0.75rem;
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+  background: var(--paper);
+}
+
+.problem {
+  color: var(--alarm);
+  font-weight: 550;
+}
+
+.status {
+  color: var(--ink-soft);
+}
+
+.actions {
+  display: grid;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.shortcut {
+  display: none;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 960px) {
+  .field {
+    field-sizing: fixed;
+    flex: 1;
+    max-height: none;
+    padding-block: 20px;
+    line-height: 1.85;
+  }
+
+  .examples {
+    padding-bottom: 20px;
+  }
+
+  .footer {
+    position: static;
+    padding-block: 20px 24px;
+  }
+
+  .actions {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+@media (min-width: 960px) and (hover: hover) {
+  .shortcut {
+    display: block;
+  }
+}
