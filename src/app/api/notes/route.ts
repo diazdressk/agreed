@@ -13,6 +13,7 @@ export async function POST(request: Request): Promise<Response> {
   try {
     const transcript = await readTranscript(request);
     // request.signal: если пользователь отменил запрос, модель тоже перестаёт работать.
+    // На Vercel это включает supportsCancellation в vercel.json.
     const notes = await createNotes(transcript, { model: getModel(), signal: request.signal });
     return Response.json(notes);
   } catch (error) {
