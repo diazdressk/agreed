@@ -180,7 +180,7 @@ export function MeetingApp() {
           <a href="/" className={styles.logo} title={t.home} onClick={goHome}>
             {t.name}
           </a>
-          <LanguageSwitch />
+          <LanguageSwitch disabled={activity.status === 'loading'} />
         </header>
 
         {isCover && <Intro />}

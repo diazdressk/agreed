@@ -9,7 +9,7 @@ const LANGUAGES = [
   { locale: 'en', short: 'En', full: 'English' },
 ] as const;
 
-export function LanguageSwitch() {
+export function LanguageSwitch({ disabled }: { disabled: boolean }) {
   // Кнопка переключается сразу, не дожидаясь ответа сервера.
   const [current, setCurrent] = useOptimistic(useLocale().locale);
 
@@ -28,6 +28,7 @@ export function LanguageSwitch() {
           type="button"
           lang={locale}
           title={full}
+          disabled={disabled}
           aria-pressed={locale === current}
           className={styles.language}
           onClick={() => locale !== current && choose(locale)}
